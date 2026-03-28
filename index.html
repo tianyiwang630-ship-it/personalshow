@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王天一 | 个人简历网站</title>
+  <meta name="description" content="王天一的个人简历网站，展示个人背景、AI 愿景、实习经历、项目作品与联系方式。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles/site.css">
+  <script src="assets/scripts/site-data.js" defer></script>
+  <script src="assets/scripts/site.js" defer></script>
+  <script src="assets/scripts/home.js" defer></script>
+</head>
+<body data-page="home">
+  <main class="page-shell" id="app">
+    <header class="site-header">
+      <a class="site-mark" href="./" data-site-home>WANG / TY</a>
+      <nav class="site-header__nav" aria-label="主导航">
+        <a href="experience/" data-site-link="experience">实习经历</a>
+        <a href="projects/" data-site-link="projects">项目作品</a>
+        <a href="contact/" data-site-link="contact">联系方式</a>
+      </nav>
+    </header>
+
+    <section class="hero-grid" id="hero" aria-labelledby="hero-title">
+      <article class="hero-card hero-card--profile">
+        <div class="hero-card__signal">Personal Signal</div>
+        <div class="hero-card__identity">
+          <div class="hero-card__portrait-wrap">
+            <img class="hero-card__portrait" src="" alt="王天一头像" data-profile-avatar>
+          </div>
+          <div class="hero-card__text">
+            <p class="hero-card__eyebrow">AI Product / Human-Centered Systems</p>
+            <h1 class="hero-card__name" data-profile-name id="hero-title"></h1>
+            <div class="hero-card__education" id="education-list"></div>
+            <p class="hero-card__tagline" data-profile-tagline></p>
+            <p class="hero-card__intro" data-profile-intro></p>
+          </div>
+        </div>
+        <div class="hero-card__footer">
+          <div class="hero-card__status" data-profile-status></div>
+          <ul class="hero-card__focus-list" id="focus-list"></ul>
+        </div>
+      </article>
+
+      <aside class="hero-card hero-card--wechat">
+        <div class="hero-card__signal">Long-form Output</div>
+        <div class="wechat-card">
+          <div class="wechat-card__image-frame">
+            <img class="wechat-card__image" src="" alt="公众号截图" data-wechat-image>
+          </div>
+          <div class="wechat-card__body">
+            <h2 class="wechat-card__title" data-wechat-title></h2>
+            <p class="wechat-card__subtitle" data-wechat-subtitle></p>
+            <a class="signal-link" href="#" target="_blank" rel="noreferrer" data-wechat-link>查看最新文章</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="signal-rack" aria-labelledby="signal-rack-title">
+      <div class="section-heading signal-rack__heading">
+        <p class="section-heading__label">Signal Rack</p>
+        <h2 id="signal-rack-title">想先快速判断我是谁，可以先看这三件事</h2>
+      </div>
+      <div class="signal-rack__grid" id="signal-stat-list"></div>
+    </section>
+
+    <section class="vision-panel" id="vision" aria-labelledby="vision-title">
+      <div class="section-heading">
+        <p class="section-heading__label">AI Vision</p>
+        <h2 id="vision-title">我想长期参与构建的未来</h2>
+      </div>
+      <ul class="vision-list" id="vision-list"></ul>
+    </section>
+
+    <nav class="home-nav" id="home-nav" aria-labelledby="home-nav-title">
+      <div class="section-heading">
+        <p class="section-heading__label">Explore</p>
+        <h2 id="home-nav-title">继续往下看我的履历与作品</h2>
+      </div>
+      <div class="home-nav__list" id="home-nav-list"></div>
+    </nav>
+
+    <footer class="site-footer">
+      <p>Designed as a sharp but human personal signal.</p>
+    </footer>
+  </main>
+</body>
+</html>
