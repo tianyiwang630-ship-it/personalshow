@@ -1,0 +1,227 @@
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .card {
+    border-radius: 28px;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  }
+
+  .card-body {
+    padding: 18px 20px 22px;
+  }
+
+  .mock-shell {
+    min-height: 380px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mock-label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  .mock-name {
+    font-size: 42px;
+    line-height: 0.95;
+    font-weight: 800;
+    margin: 16px 0 10px;
+  }
+
+  .mock-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .mock-chip {
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border: 1px solid currentColor;
+    opacity: 0.84;
+  }
+
+  .mock-copy {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 32ch;
+    opacity: 0.88;
+  }
+
+  .mock-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .mock-cell {
+    border-radius: 18px;
+    padding: 12px;
+    min-height: 82px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .variant-a {
+    background:
+      radial-gradient(circle at top right, rgba(246, 255, 0, 0.34), transparent 34%),
+      linear-gradient(160deg, #0d0d0d, #191919 62%, #101010);
+    color: #f7f7f2;
+  }
+
+  .variant-a .mock-name strong {
+    color: #efff45;
+  }
+
+  .variant-a .mock-cell {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .variant-b {
+    background:
+      linear-gradient(180deg, #f4f1ea 0%, #eee8dc 100%);
+    color: #171717;
+  }
+
+  .variant-b .mock-shell {
+    border: 1px solid rgba(23, 23, 23, 0.08);
+  }
+
+  .variant-b .quote {
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 700;
+    max-width: 9ch;
+  }
+
+  .variant-b .rule {
+    height: 1px;
+    background: rgba(23, 23, 23, 0.16);
+    margin: 18px 0;
+  }
+
+  .variant-c {
+    background:
+      linear-gradient(135deg, #111827 0%, #0b1220 100%);
+    color: #dce9ff;
+    position: relative;
+  }
+
+  .variant-c::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 24px;
+    border: 1px solid rgba(120, 168, 255, 0.24);
+    pointer-events: none;
+  }
+
+  .variant-c .mock-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .variant-c .data-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(220, 233, 255, 0.12);
+  }
+
+  .variant-c .vision {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 18px;
+    background: rgba(120, 168, 255, 0.08);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1100px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<h2>哪一种首页首屏更像你？</h2>
+<p class="subtitle">它们都保留“极简人物卡”的思路，只是气质不同。请按你想让别人第一次看到你时的感觉来选。</p>
+
+<div class="cards">
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="mock-shell variant-a">
+      <div>
+        <div class="mock-label">A / Tech Calling Card</div>
+        <div class="mock-name">王天一<br><strong>AI Product</strong></div>
+        <div class="mock-copy">用简洁但锋利的科技感建立第一印象。姓名、学校、方向和愿景都像信号一样被快速接收。</div>
+        <div class="mock-meta">
+          <div class="mock-chip">CUHKSZ</div>
+          <div class="mock-chip">金融工程</div>
+          <div class="mock-chip">Agentic AI</div>
+        </div>
+      </div>
+      <div class="mock-grid">
+        <div class="mock-cell">公众号<br>AI 论语随笔</div>
+        <div class="mock-cell">愿景<br>创造能真正服务人的 AI 产品</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>冷峻科技名片</h3>
+      <p>黑底、高对比、像 AI 时代的个人入口页，第一眼最“锋利”。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="mock-shell variant-b">
+      <div>
+        <div class="mock-label">B / Editorial Manifesto</div>
+        <div class="quote">AI 将嵌入人类社会的深度与广度，超出想象。</div>
+        <div class="rule"></div>
+        <div class="mock-copy">人物信息被做得更克制，把“愿景”放在视觉中心，像一张带观点的个人出版物首页。</div>
+      </div>
+      <div>
+        <div class="mock-name" style="font-size:30px;margin:0 0 8px;">王天一</div>
+        <div class="mock-copy">香港中文大学（深圳）<br>金融工程</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>编辑式宣言卡</h3>
+      <p>更像一本个人思想刊物的封面，观点先于履历，气质更文艺、更独特。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="mock-shell variant-c">
+      <div>
+        <div class="mock-label">C / Future Profile</div>
+        <div class="mock-name" style="font-size:34px;">WANG<br>TIANYI</div>
+        <div class="data-line"><span>School</span><span>CUHKSZ</span></div>
+        <div class="data-line"><span>Major</span><span>Financial Engineering</span></div>
+        <div class="data-line"><span>Signal</span><span>Agentic AI</span></div>
+      </div>
+      <div class="vision">我希望开发出为别人创造价值的 AI 产品，并相信群体智能和世界模型会把 AI 推向新的阶段。</div>
+    </div>
+    <div class="card-body">
+      <h3>未来档案卡</h3>
+      <p>像一份未来人才档案，理性、克制、偏产品感，信息结构最明确。</p>
+    </div>
+  </div>
+</div>
